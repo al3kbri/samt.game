@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>معدن: لعبة فن التعامل</title>
+<meta name="claude:search" content="لعبة حوارية عربية بعنوان معدن: عشرة مشاهد يتحدث فيها اللاعب مع شخصية تتغير ملامحها حسب ردوده، ثم تكشف بطاقة ظرف تغيّر الموقف. تغذية راجعة بعد كل رد وسبيكة نتائج في النهاية. تشبه روايات الاختيار البصرية برسم مسطح دافئ لمجلس خليجي وشخصيات بلا عيون.">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e1827;--card:#16243a;--line:#2a3d5c;--gold:#d2ab62;--gold2:#f0d79b;--tx:#e9eef6;--mut:#9fb0c7;--ok:#4fbf9a;--mid:#e0b24f;--bad:#e0745f}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font-family:Tajawal,system-ui,sans-serif;line-height:1.8;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 60px}
+h1,h2,h3{color:var(--gold2);line-height:1.4}
+.btn{background:var(--gold);color:#1b1405;border:0;border-radius:12px;padding:12px 22px;font-weight:800;font-size:1.05rem}
+.btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:.85rem;color:var(--mut);margin-inline-end:6px}
+.chip b{color:var(--gold2);font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<style>
+.hero{text-align:center;padding:36px 0 10px}
+.hero h1{font-size:2.6rem;margin-bottom:6px}
+.hero p{color:var(--mut);max-width:30em;margin:0 auto 18px}
+.formula{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:18px 0;text-align:center;color:var(--gold2);font-weight:700}
+.grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.92rem}
+.mini b{display:block;color:var(--gold2)}
+.tag{font-size:.8rem;color:var(--mut);text-align:center;margin-top:20px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:var(--mut);font-size:.9rem}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .4s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.card h3{font-size:.9rem;color:var(--gold);margin-bottom:4px;letter-spacing:.02em}
+.card p{font-size:1.1rem}
+.twist{border-color:var(--gold);background:linear-gradient(135deg,#1d2b44,#221f2b);animation:flip .5s}
+@keyframes flip{from{transform:rotateX(70deg);opacity:0}to{transform:none;opacity:1}}
+.opts{display:grid;gap:10px}
+.opt{text-align:right;background:#12203a;border:1px solid var(--line);border-radius:14px;padding:13px 15px;transition:.2s}
+.opt:hover:not(:disabled){border-color:var(--gold)}
+.opt:disabled{cursor:default}
+.opt.sel.q2{border-color:var(--ok);background:#12332f}
+.opt.sel.q1{border-color:var(--mid);background:#33290f}
+.opt.sel.q0{border-color:var(--bad);background:#35181a}
+.fb{border-radius:14px;padding:14px 16px;margin:12px 0;border-inline-start:5px solid;background:var(--card)}
+.fb.q2{border-color:var(--ok)}.fb.q1{border-color:var(--mid)}.fb.q0{border-color:var(--bad)}
+.fb strong{display:block;margin-bottom:2px}
+.fb.q2 strong{color:var(--ok)}.fb.q1 strong{color:var(--mid)}.fb.q0 strong{color:var(--bad)}
+.act{display:flex;justify-content:center;margin-top:12px}
+.meter{margin:12px 0}
+.meter div{display:flex;justify-content:space-between;font-size:.95rem}
+.meter .tr{height:10px;background:var(--line);border-radius:10px;overflow:hidden;margin-top:4px}
+.meter .tr i{display:block;height:100%;background:linear-gradient(90deg,#9a7a3a,var(--gold2))}
+.ingot{text-align:center;margin:10px 0 6px}
+.ingot span{display:inline-block;background:linear-gradient(135deg,#f0d79b,#b88a35);color:#2a1d04;font-weight:800;font-size:2rem;border-radius:14px;padding:10px 34px;clip-path:polygon(8% 0,92% 0,100% 100%,0 100%)}
+textarea{width:100%;min-height:80px;background:#12203a;color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit}
+ul.q{padding-inline-start:20px;color:var(--mut)}
+
+.stage{display:grid;grid-template-columns:1fr 1.1fr 1fr;align-items:end;gap:6px;border-radius:16px;padding:14px 10px 10px;margin-bottom:12px;border:1px solid var(--line)}
+.who{display:flex;flex-direction:column;align-items:center;font-size:.85rem;color:var(--tx);text-align:center}
+.av{width:78px;height:96px}
+.stage .mid{text-align:center;padding-bottom:30px}.stage .mid small{color:var(--mut);font-size:.78rem}
+.stage .tr{height:8px;background:#0006;border-radius:8px;overflow:hidden;margin-top:4px}.stage .tr i{display:block;height:100%;background:var(--gold2);transition:width .5s}
+.log{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.nar{background:#ffffff0d;border:1px dashed var(--line);border-radius:12px;padding:10px 14px;color:var(--mut);font-size:.95rem}
+.nar b{color:var(--gold)}.nar.zc{border-color:var(--gold);color:var(--gold2);background:#d2ab6214}
+.bub{max-width:86%;padding:10px 14px;border-radius:16px;font-size:1.02rem}
+.bub.npc{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-start-start-radius:4px}
+.bub.me{align-self:flex-end;background:#1f4d49;border:1px solid #2f8f83;border-start-end-radius:4px}
+.new{opacity:0;animation:pop .45s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.late{opacity:0;animation:pop .45s 1.7s ease both}
+.ask{color:var(--gold);font-size:.9rem;margin-bottom:2px}
+.act{gap:10px;flex-wrap:wrap}
+.snd{background:transparent;border:1px solid var(--line);border-radius:999px;padding:2px 12px;color:var(--gold2);font-size:.85rem}
+.bub{cursor:pointer}
+.hint{color:var(--mut);font-size:.8rem;margin:-6px 0 8px}
+</style>
+
+<style>
+:root{
+ --bg:#111a2a;--panel:#1b2940;--panel2:#24344d;--edge:#3b4b64;
+ --gold:#d4b06a;--gold2:#f3dfad;--cream:#f4ead4;--muted:#b9c2cc;
+ --green:#69b99b;--amber:#dcb25e;--red:#d77b70;
+}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 50% -15%,#36445a 0,#182437 45%,#0d1523 100%);color:#f4eee2;font-family:Tajawal,system-ui,sans-serif;line-height:1.75}
+.wrap{max-width:1180px;padding:22px 22px 64px}
+.btn{background:linear-gradient(135deg,#f2d99c,#c89b4b);color:#241b11;border:1px solid #f6e6bd;border-radius:13px;padding:12px 24px;font-size:1.04rem;font-weight:800;box-shadow:0 8px 26px #0005;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px #0007}
+.btn.ghost{background:#1d2b42;color:#ead7a5;border:1px solid #b89558;box-shadow:none}
+.chip{border-color:#53627a;color:#d4d9df;background:#111b2b88}
+.chip b{color:#f2d99f}
+.hero{text-align:center;padding:0}
+.formula{background:linear-gradient(120deg,#1b2940,#29334a);border:1px solid #6e5b3e;border-radius:16px;padding:16px;margin:16px 0 18px;color:#f2dbab;font-size:1.08rem;box-shadow:0 12px 28px #0002}
+.grid4{gap:12px;margin:14px 0 16px}
+.mini{background:linear-gradient(145deg,#24334b,#17253a);border:1px solid #40516b;border-radius:14px;padding:13px 15px;color:#d5dbe2}
+.mini b{color:#f1d69b;margin-bottom:3px}
+.tag{color:#9eacbc;margin-top:14px}
+.card{background:linear-gradient(145deg,#23324a,#172338);border:1px solid #43536c;border-radius:18px;padding:20px}
+.card h3{color:#e7c986}
+.stage{display:grid;position:relative;isolation:isolate;overflow:hidden;min-height:385px;height:clamp(330px,40vw,470px);border:1px solid #806c4c;border-radius:22px;padding:0;margin:12px 0 16px;background-size:cover;background-position:center 52%;box-shadow:0 24px 52px #0006,inset 0 0 0 1px #fff2}
+.stage:before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,#101a2a30 0%,#101a2a00 34%,#101a2a20 66%,#101a2a9c 100%),linear-gradient(90deg,#0d17254c,#0d172500 45%,#0d17254c);pointer-events:none}
+.stage:after{content:"";position:absolute;inset:12px;z-index:3;border:1px solid #fff5;border-radius:15px;pointer-events:none}
+.stage.mood-good{box-shadow:0 24px 52px #0006,0 0 0 2px #c9a75f66,inset 0 0 0 1px #fff2}
+.stage.mood-mid{box-shadow:0 24px 52px #0006,inset 0 0 0 1px #fff2}
+.stage.mood-bad{box-shadow:0 24px 52px #0006,0 0 0 2px #a85b5b66,inset 0 0 0 1px #fff2}
+.stage.reveal:before{background:linear-gradient(180deg,#d3a85a18 0%,#101a2a00 35%,#101a2a1b 65%,#101a2a9c 100%),linear-gradient(90deg,#20162b38,#101a2a00 45%,#20162b38)}
+.stage-topline{position:absolute;z-index:2;inset:23px 28px auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.stage-kicker,.scene-index,.mood-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border:1px solid #f2dfb16b;border-radius:999px;background:#121d2bbd;color:#f4e7c8;backdrop-filter:blur(7px);font-size:.88rem}
+.stage-kicker:before{content:"";width:7px;height:7px;border-radius:50%;background:#e5bd70;box-shadow:0 0 12px #e5bd70}
+.scene-index{color:#f2d99c;font-weight:800;font-variant-numeric:tabular-nums}
+.stage-bottom{position:absolute;z-index:2;bottom:24px;left:28px;right:28px;display:flex;justify-content:space-between;align-items:end;gap:12px}
+.person-tag{display:flex;flex-direction:column;gap:1px;max-width:260px;padding:10px 16px;border-radius:14px;background:#152238d9;border:1px solid #c8a26088;backdrop-filter:blur(9px);box-shadow:0 8px 24px #0003}
+.person-tag small{color:#c9c8c2;font-size:.76rem}
+.person-tag b{color:#f5dca4;font-size:1.08rem}
+.person-tag.mine{align-items:flex-end;text-align:right;border-color:#72a99a88}
+.person-tag.mine b{color:#cce4d9}
+.reaction-stamp{position:absolute;z-index:2;right:50%;top:52%;transform:translate(50%,-50%);padding:8px 17px;border-radius:999px;border:1px solid #f5dca0;background:#1b293bd9;color:#f7e5bb;font-size:.86rem;opacity:0;pointer-events:none;box-shadow:0 7px 25px #0006}
+.stage.has-result .reaction-stamp{animation:stampIn .55s ease forwards}
+.stage.q0 .reaction-stamp{border-color:#d77b70;color:#ffd2ca}
+.stage.q1 .reaction-stamp{border-color:#dcb25e;color:#f9e5b4}
+.stage.q2 .reaction-stamp{border-color:#69b99b;color:#c9f2e2}
+@keyframes stampIn{0%{opacity:0;transform:translate(50%,-30%) scale(.8)}70%{opacity:1;transform:translate(50%,-54%) scale(1.04)}100%{opacity:1;transform:translate(50%,-50%) scale(1)}}
+.game-head{display:grid;grid-template-columns:180px 1fr 170px;gap:18px;align-items:center;margin-bottom:8px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-mark{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(140deg,#f2d99c,#a77a35);color:#302115;font-size:1.35rem;font-weight:900;box-shadow:0 7px 20px #0004}
+.brand-copy{display:flex;flex-direction:column;line-height:1.2}
+.brand-copy b{color:#f3dba7;font-size:1.2rem;letter-spacing:.03em}
+.brand-copy small{color:#9eacbd;font-size:.74rem}
+.progress-meta{display:flex;justify-content:space-between;align-items:center;color:#b4c0ce;font-size:.88rem;margin-bottom:6px}
+.progress-meta b{color:#f1d99f}
+.progress-track{height:8px;background:#34445c;border-radius:20px;overflow:hidden;border:1px solid #53617a}
+.progress-track i{display:block;height:100%;background:linear-gradient(90deg,#a77d3e,#f1d99f);border-radius:20px;box-shadow:0 0 14px #d6b36d88;transition:width .4s}
+.counter{justify-self:end;border:1px solid #47566e;background:#19263a;border-radius:13px;padding:8px 13px;color:#e5d3ad;font-size:.84rem;white-space:nowrap}
+.counter strong{color:#f0d393;font-size:1.12rem;margin-inline-start:6px}
+.story-panel{background:linear-gradient(145deg,#1d2b41ef,#142136ef);border:1px solid #52617a;border-radius:20px;padding:18px 20px 20px;box-shadow:0 18px 44px #0004;margin-bottom:14px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #40506a;padding-bottom:10px;margin-bottom:14px}
+.panel-head h3{margin:0;color:#f0d99f;font-size:1.08rem}
+.panel-head span{color:#9daec0;font-size:.82rem}
+.log{display:flex;flex-direction:column;gap:11px;margin:0}
+.nar{position:relative;background:#f2e5c8;color:#483a35;border:1px solid #d1b57b;border-radius:14px;padding:12px 16px;font-size:1rem;box-shadow:0 6px 16px #0002}
+.nar b{color:#855a3f}
+.nar.zc{background:linear-gradient(120deg,#f9edcf,#e9d3a6);border:1px solid #d6b36d;color:#42302b;box-shadow:0 0 0 3px #d1aa5b22}
+.nar.zc b{color:#7b4f39}
+.bub{max-width:min(82%,760px);padding:12px 16px;border-radius:17px;font-size:1rem;position:relative;box-shadow:0 8px 18px #0002}
+.bub.npc{align-self:flex-start;background:#f3e7cf;color:#3d3432;border:1px solid #d5bd8a;border-start-start-radius:5px}
+.bub.me{align-self:flex-end;background:#244f4a;color:#f1eee2;border:1px solid #4a9381;border-start-end-radius:5px}
+.bub.npc:before,.bub.me:before{font-size:.72rem;display:block;font-weight:800;margin-bottom:2px;opacity:.72}
+.bub.npc:before{content:"الشخصية";color:#8c6744}
+.bub.me:before{content:"أنت";color:#bde2d2}
+.fb{position:relative;border-radius:14px;padding:14px 17px;margin:2px 0 3px;background:#1b2d43;border:1px solid #516078;border-inline-start:5px solid;box-shadow:0 8px 20px #0002;color:#e5e9ec}
+.fb strong{display:flex;align-items:center;gap:8px;margin-bottom:4px;font-size:.96rem}
+.fb.q2{border-color:#69b99b;background:linear-gradient(110deg,#1b3a3b,#1b2d43)}
+.fb.q1{border-color:#dcb25e;background:linear-gradient(110deg,#413622,#1b2d43)}
+.fb.q0{border-color:#d77b70;background:linear-gradient(110deg,#40282d,#1b2d43)}
+.fb.q2 strong{color:#91d7bd}.fb.q1 strong{color:#efcf83}.fb.q0 strong{color:#ed9b8f}
+.av{width:54px;height:68px;display:block;filter:drop-shadow(0 4px 6px #0004)}
+.dialogue-row{display:flex;align-items:flex-end;gap:9px}
+.dialogue-row.player{justify-content:flex-end}
+.dialogue-row .bub{max-width:min(80%,760px)}
+.choice-panel{margin:14px 0 0;padding:18px;border:1px solid #806c4d;border-radius:18px;background:linear-gradient(140deg,#24344d,#18263b);box-shadow:0 16px 36px #0003}
+.ask{display:flex;align-items:center;gap:10px;color:#f0d79b;font-size:1.05rem;font-weight:800;margin:0 0 12px}
+.ask:before{content:"";width:27px;height:27px;border-radius:8px;background:#d5b26e22;border:1px solid #d5b26e88;box-shadow:inset 0 0 0 5px #d5b26e12}
+.ask small{margin-inline-start:auto;color:#9faec0;font-size:.78rem;font-weight:500}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{position:relative;text-align:right;display:flex;align-items:center;gap:12px;background:linear-gradient(110deg,#18263a,#24354e);border:1px solid #4e6079;border-radius:14px;padding:14px 15px;min-height:68px;color:#edf0f3;transition:transform .18s,border-color .18s,background .18s,box-shadow .18s;overflow:hidden}
+.opt:before{content:attr(data-num);flex:0 0 30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#d5b16c18;border:1px solid #b28e55;color:#f3d9a1;font-size:.82rem;font-weight:800;direction:ltr}
+.opt:after{content:"";position:absolute;inset:0;opacity:0;background:linear-gradient(110deg,#d1ab641c,transparent 55%);transition:opacity .2s;pointer-events:none}
+.opt:hover:not(:disabled){border-color:#e1c27d;transform:translateY(-2px);box-shadow:0 9px 20px #0003}
+.opt:hover:after{opacity:1}
+.opt:disabled{cursor:default}
+.opt.sel.q2{border-color:#69b99b;background:#193d3b}.opt.sel.q1{border-color:#dcb25e;background:#3b321f}.opt.sel.q0{border-color:#d77b70;background:#40272b}
+.act{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.act .btn{min-width:190px}
+.decision-banner{display:flex;align-items:center;gap:10px;color:#d9e0e6;font-size:.85rem;margin:0 0 12px}
+.decision-banner .spark{width:8px;height:8px;border-radius:50%;background:#d8b36c;box-shadow:0 0 12px #d8b36c}
+.late{animation:arrive .55s .15s ease both}
+.new{animation:arrive .55s ease both}
+@keyframes arrive{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
+.snd{background:transparent;border:1px solid #617089;border-radius:999px;padding:3px 12px;color:#f3dca8;font-size:.8rem}
+.hint{color:#9caabd;font-size:.8rem;margin:-5px 0 8px}
+.meter{margin:13px 0}
+.meter div{display:flex;justify-content:space-between;color:#d8e0e8;font-size:.92rem}
+.meter b{color:#f1d99f}
+.meter .tr{height:10px;background:#35445b;border-radius:10px;overflow:hidden;margin-top:5px}
+.meter .tr i{display:block;height:100%;background:linear-gradient(90deg,#9a753e,#f0d89d);border-radius:10px}
+.ingot span{background:linear-gradient(135deg,#f2d99c,#b98b3e);box-shadow:0 10px 30px #0004}
+.stage .who,.stage .mid{position:relative;z-index:1}
+/* Results screen */
+.hero h2{font-size:2.3rem;color:#f1d99f;margin:20px 0 10px}
+#app > .hero{padding:24px 0 10px}
+#app > .card{margin-top:14px}
+/* Small devices */
+@media(max-width:760px){
+ .wrap{padding:12px 10px 40px}.game-head{grid-template-columns:1fr auto;gap:10px}.game-head .progress-wrap{grid-column:1/-1;grid-row:2}.counter{grid-column:2;grid-row:1}.brand-mark{width:39px;height:39px}.stage{height:340px;min-height:300px;background-position:center 50%;border-radius:17px}.stage-topline{inset:14px 14px auto}.stage-bottom{left:14px;right:14px;bottom:15px}.person-tag{padding:7px 10px;max-width:48%}.person-tag b{font-size:.92rem}.person-tag small{font-size:.68rem}.story-panel{padding:14px 12px}.bub{max-width:94%;font-size:.95rem}.dialogue-row .bub{max-width:88%}.opts{grid-template-columns:1fr}.opt{min-height:58px;padding:11px 12px}.choice-panel{padding:14px 12px}.panel-head{align-items:flex-start}.formula{font-size:.98rem}.grid4{grid-template-columns:1fr 1fr}.mini{font-size:.85rem;padding:10px}
+}
+@media(max-width:420px){.stage{height:295px;min-height:270px}.stage-kicker,.scene-index{font-size:.72rem;padding:5px 9px}.person-tag{max-width:47%}.grid4{grid-template-columns:1fr}.act .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<script>
+var N={S:'الصدق',H:'حسن الظن مع الحذر',K:'ضبط النفس واحتمال الأذى',R:'الرفق (لين وحزم)'};
+var TIP={S:'راجع الضابط الأول: الصدق يُقال بلطف، ولا تُجامَل فيه ولو كان صاحبك قريبًا.',H:'راجع الضابط الثالث: أحسن الظن وأقِل العثرة، لكن لا تتجسس وتثبّت قبل أن تحكم.',K:'راجع الضابط الخامس: الدرع للأذى الشخصي بالحلم، والمرساة للأذى النظامي بالحزم والأنظمة.',R:'راجع الضابط السابع: الرفق ليس تنازلًا عن الحق؛ اجمع بين لين العبارة وحزم المطالبة.'};
+var D=[
+{c:'الجامعة',p:'حساس للنقد',r:['R','H'],s:'زميلك سلطان لم يسلّم جزأه من المشروع الجماعي، والتسليم بعد يومين.',
+o:[['أكتب في مجموعة الفريق: «سلطان عطّل الجميع بتأخره».',0,'النقد العلني لشخص حساس يجرحه ويدفعه للدفاع بدل الإنجاز. الرفق يزين الأمر، والحزم لا يعني التشهير.'],['أكلمه على انفراد بهدوء، وأسأله عمّا عطّله، ثم نتفق على موعد محدد.',2,'جمعتَ بين اللين في الأسلوب والحزم في الموعد، وأحسنتَ الظن دون التفريط في الهدف. هذا هو الرفق الذي لا يتنازل عن الحق.'],['أنجز جزأه بصمت ولا أخبره بشيء.',1,'أنقذتَ المشروع لكنك أخفيتَ الملاحظة فيتكرر التقصير. الرفق لا يعني التنازل عن المطالبة بالحق بأرقى أسلوب.'],['أبلغ الدكتور فورًا حتى أُبرّئ نفسي.',0,'قفزتَ إلى التصعيد قبل محاولة الحوار المباشر. الأولى أن تُقال العثرة وتُقال أولًا قبل أن تُحاسَب.']],
+z:'عرفتَ أن والد سلطان في المستشفى منذ ثلاثة أيام.',
+o2:[['أطمئن عليه، ثم أقترح تخفيف جزئه وتوزيع ما يمكن على الفريق مع موعد جديد معلن.',2,'قرأتَ الظرف فغيّرتَ النبرة والتوقيت وأبقيتَ الهدف قائمًا. هذا فقه الظرف.'],['أقول له: لا تشغل بالك، سأتولى المشروع كله وحدي.',1,'رحمة صادقة لكنها تحمّلك فوق طاقتك وتنسى أن الفريق شريك. الأفضل توزيع العبء بوضوح.'],['أقول له: الظروف عند الجميع والموعد هو الموعد.',0,'حزم بلا رحمة؛ تجاهلتَ حاله. الظرف يغيّر أسلوب المطالبة لا أصل الحق.']]},
+{c:'الجامعة',p:'صارم لا يحب المجادلة',r:['R','S'],s:'ترى أن درجتك في اختبار منتصف الفصل أقل مما تستحق، ودكتور المادة صارم ولا يحب المجادلة.',
+o:[['أرسل له بريدًا مهذبًا أطلب فيه مراجعة ورقتي، مرفقًا بالأسئلة التي أرى أنها لم تُحتسب.',2,'احترام وتقدير مع دليل واضح: الرفق في العبارة والحزم في الدليل.'],['أقف في المحاضرة وأقول له إن التصحيح ظالم.',0,'المطالبة بالحق أمام الآخرين تحوّل الحوار إلى مواجهة. الحق لا يحتاج إلى إحراج.'],['أسكت وأتقبل الدرجة حتى لا أغضبه.',1,'سلمتَ من الصدام لكنك فرّطتَ في حقك دون محاولة. الرفق ليس تنازلًا عن الحقوق.'],['أطلب من زميل أن يكلمه نيابة عني.',1,'قد ينجح لكنه يدخل طرفًا ثالثًا بلا حاجة؛ المباشرة المهذبة أوضح وأحفظ للعلاقة.']],
+z:'راجعتَ ورقتك بعناية فوجدتَ أن جزءًا من النقص سببه خطؤك أنت، وأن بقية اعتراضك وجيه.',
+o2:[['أعدّل طلبي: أعترف بخطئي في الجزء الأول وأطلب مراجعة الجزء الذي أراه محتسبًا خطأً فقط.',2,'صدقك مع نفسك يقوّي موقفك أمام الدكتور. الصدق المطلق يشمل أن تصدق على نفسك.'],['أرسل الطلب كما كتبته دون ذكر الخطأ.',0,'إخفاء ما يضعف موقفك مجاملة لنفسك على حساب الصدق، وقد ينكشف فتخسر الثقة.'],['أتراجع عن الطلب كله.',1,'أمانة مع نفسك لكنك أسقطتَ الجزء الذي تستحقه. الصدق لا يمنع المطالبة بالحق.']]},
+{c:'الأسرة',p:'سريع الغضب',r:['K','R'],s:'استعار أخوك الأكبر جهازك فتعطّل، وبدل أن يعتذر رفع صوته عليك وقال إنك تبالغ.',
+o:[['أرفع صوتي مثله وأذكّره بكل مرة أخطأ فيها.',0,'ردّ الغضب بالغضب يُشعل النار ويُغرق الحق في الصياح. كظم الغيظ قوة لا ضعف.'],['أصمت وأتنفس، ثم أقول: سنتكلم بعد قليل حين نهدأ.',2,'هذا هو الدرع: دفع الأذى الشخصي بالحلم وتأجيل النقاش إلى وقت مناسب. لم تتنازل عن حقك بل اخترتَ توقيته.'],['أغادر وأقاطعه أيامًا.',0,'القطيعة ردّ فعل يزيد الجرح ولا يعيد الجهاز. الصبر لا يعني الابتعاد النهائي.'],['أقول: لا بأس، ولا أذكر الموضوع أبدًا.',1,'سلمتَ من الجدال لكن الحق ضاع والنفس مثقلة. العفو شيء وإخفاء الأمر شيء آخر.']],
+z:'والدتك مريضة وتسمع الحديث من الغرفة المجاورة.',
+o2:[['أخفض صوتي وأنهي الحديث هنا، وأقول لأخي: نكمله لاحقًا بهدوء.',2,'رعايتك للظرف قدّمت المصلحة الأكبر: راحة الوالدة، وبقي الموضوع قابلًا للحل.'],['أكمل النقاش كما هو لأن الحق لا يؤجَّل.',0,'حقك لا يسقط بالتأجيل، لكن التوقيت جزء من الفقه. الظرف يقتضي تأجيل الكلام لا إسقاطه.'],['أعتذر له أنا حتى ينتهي الأمر.',1,'تهدئة حسنة النية لكنها تقلب الأدوار فتعتذر عمّا لم تخطئ فيه. التأجيل مع بقاء الحق أفضل.']]},
+{c:'الأسرة',p:'عنيد في رأيه',r:['K','R'],s:'ينتقد والدك مستواك الدراسي بحدّة أمام الضيوف، وهو متمسك برأيه عادة.',
+o:[['أرد عليه أمام الضيوف: «هذا ظلم، أنت لا تعرف شيئًا عن دراستي».',0,'الجدال أمام الضيوف يزيد الجرح ويحوّل المجلس إلى ساحة نقاش، وفيه قلة أدب مع الوالد.'],['أبتسم وأصمت، وأجلس بهدوء حتى ينتهي الحديث.',2,'احتملتَ الأذى الشخصي بالحلم ولم تحوّل المجلس إلى معركة. أنت لم توافق على النقد بل أجّلتَ الحديث.'],['أنسحب من المجلس غاضبًا.',0,'الانسحاب الغاضب يُحرج الجميع ويؤكد لأبيك أن النقاش معك مستحيل.'],['أوافقه في كل شيء لأنهي الموضوع.',1,'قد يهدّئ الموقف لكنك قلتَ ما لا تعتقد. الصدق لا يعني الجدال، لكنه يعني ألا تقول خلاف ما تراه.']],
+z:'انصرف الضيوف وبقيتما وحدكما.',
+o2:[['أقول بأدب: يا أبي أعلم أن كلامك حرص عليّ، لكني تأذيت من النقد أمام الضيوف، وأحب أن نتكلم عن دراستي معًا.',2,'وصفتَ أثر الكلام عليك بدل اتهامه، وفتحتَ باب الحوار. هذا هو الرفق في الحزم.'],['لا أذكر شيئًا فقد مرّ الموقف.',1,'العفو جميل، لكن الصراحة الهادئة تحفظ العلاقة وتمنع التكرار.'],['أقول له: كلامك أحرجني وكان ظلمًا.',0,'وجهتَ تهمة الظلم بدل وصف الأثر. الأدب مع الوالد يقتضي لينًا في الصياغة.']]},
+{c:'العمل والتدريب',p:'متسلط',r:['K','H'],s:'عرض مديرك فكرتك في الاجتماع على أنها فكرته، وهو معروف بتسلطه.',
+o:[['أقاطعه في الاجتماع وأقول: هذه فكرتي أنا.',0,'المواجهة العلنية مع صاحب سلطة تضعف موقفك وتُحرج الفريق، وكان يمكن توضيح الأمر بهدوء.'],['أقول في نفسي: لعله لم يقصد، ثم أطلب لقاءً قصيرًا أوضح فيه ما أنجزتُ وأسأله عن تقدير عملي.',2,'حسن ظن مع حزم: تأولتَ له أحسن المحامل وطلبتَ حقك بطريق هادئ.'],['أشكوه للإدارة مباشرة.',1,'الشكوى النظامية قد تكون مشروعة لاحقًا، لكنها قفزة قبل محاولة التوضيح المباشر.'],['أتجاهل الأمر وأحتفظ بالمرارة.',0,'الكتمان بلا معالجة يتحول إلى إحباط أو حقد، والمشكلة باقية.']],
+z:'الاجتماع القادم يحضره المسؤول الأعلى، وستُعرض فيه نتائج الفكرة.',
+o2:[['أرسل لمديري قبل الاجتماع ملخصًا مكتوبًا للمراحل التي نفذتها، وأعرض الجزء الذي أنجزته بتواضع.',2,'وثّقتَ حقك بالوضوح والنظام دون اتهام ولا صدام.'],['أترك المدير يعرض وأصمت حتى لا أحرجه.',1,'حرصتَ على العلاقة لكنك فرّطتَ في حقك. حسن الظن ليس غفلة.'],['أقول أمام المسؤول: مديري نسب فكرتي لنفسه.',0,'الاتهام العلني يُحرج الجميع ويضعف موقفك، وهناك طريق أهدأ.']]},
+{c:'العمل والتدريب',p:'متردد',r:['S','R'],s:'يطلب زميلك أن تخبر المدير بأنه كان معك في العمل أمس، وهو لم يحضر. وهو متردد ويخشى المواجهة.',
+o:[['أوافق حتى لا أحرجه.',0,'الصدق مطلق، وشهادة الزور لا تُجامَل. المجاملة هنا ظلم لك وله.'],['أرفض بلطف وأقول: لا أستطيع أن أقول إلا الحق، وأقترح أن يتحدث للمدير بنفسه ويشرح عذره.',2,'صدق في الحديث ورفق في العبارة وبديل نافع. الصدق لا يعني الجفاء.'],['أرفض وأقول له: هذا كذب وأنت لا تُؤتمن.',0,'الحق صحيح لكن الأسلوب جارح ويحكم على الشخص لا على الفعل.'],['أتهرب منه ولا أرد عليه.',1,'تجنبتَ الكذب لكنك تركتَ الزميل بلا جواب، والرفق يقتضي رفضًا واضحًا.']],
+z:'الزميل صديقك المقرّب، وسيُخصم من راتبه إن لم يثبت حضوره.',
+o2:[['أقول له: أحبك وأقف معك، لكني لن أشهد بغير الحق. لنذهب معًا إلى المدير ونطلب النظر في ظرفك.',2,'حفظتَ الصدق والمودة معًا، وقدّمتَ مساندة بطريق مشروع.'],['أوافق هذه المرة لأنه صديقي.',0,'العلاقة لا تبرر الكذب، وقد تتحول إلى ضرر عليكما.'],['أقول: لا أستطيع مساعدتك أبدًا وانتهى الأمر.',1,'التزمتَ الصدق لكنك أغلقتَ باب المساعدة المشروعة.']]},
+{c:'التواصل الإلكتروني',p:'حساس للنقد',r:['H'],s:'أرسل لك صديقك رسالة: «ما توقعتها منك» دون أي توضيح.',
+o:[['أسأله مباشرة وبهدوء: ما الذي ضايقك؟ أحب أن أفهم.',2,'حسن الظن مع السؤال المباشر: لم تتهمه ولم تتجسس، وأعطيتَ الأمر فرصة للتوضيح.'],['أسأل أصدقاءنا المشتركين عمّا قاله عني وأتابع حساباته.',0,'هذا تجسس وتتبع، وقد نُهينا عنه: «ولا تجسسوا». ويزيد الشك.'],['أرد عليه بمثل نبرته: وأنا ما توقعتها منك أيضًا.',0,'مقابلة الغموض بالتحدي تصعّد الخلاف وتغلق باب التوضيح.'],['أتجاهل الرسالة وأنتظر أن يعتذر هو.',1,'لا ضرر مباشر لكنك تترك الأمر يكبر في الصمت.']],
+z:'تعلم أن صديقك في أيام امتحانات صعبة.',
+o2:[['أكتب: أعلم أنك مضغوط هذه الأيام. إن كان في كلامي ما ضايقك فأنا حاضر حين تحب. بالتوفيق في امتحاناتك.',2,'قرأتَ الظرف فجعلتَ الرد أخف وفتحتَ الباب دون إلحاح.'],['ألحّ عليه حتى يشرح لي الآن.',0,'الإلحاح وقت الضغط يزيد التوتر. توقيت الكلام من فقه الظرف.'],['أتركه تمامًا فهو مشغول.',1,'احترمتَ ظرفه لكنك تركتَ ما قد يُصلَح برسالة لطيفة.']]},
+{c:'التواصل الإلكتروني',p:'مستفز',r:['K','S'],s:'يعلّق شخص على منشورك علنًا بسخرية جارحة، ويبدو أنه يريد استفزازك.',
+o:[['أردّ بسخرية أشد منه أمام المتابعين.',0,'الدخول في معركة الاستفزاز يمنحه ما يريد، ويحوّل منشورك إلى ساحة سباب.'],['أتجاهل التعليق وأتنفس، ثم أرد ردًا قصيرًا هادئًا إن احتاج الأمر، أو أحذفه إن كان سبًّا.',2,'الدرع: ضبط النفس ودفع الأذى الشخصي بالحلم دون أن تصير طرفًا في معركة.'],['أرسل له رسالة خاصة غاضبة.',0,'نقل الغضب إلى الخاص لا يصلحه، وقد يعطيه مادة جديدة.'],['أحظره فورًا دون أن أقرأ التعليق.',1,'قد يكون مناسبًا إذا تكرر الأذى، لكنك لم تميّز بين نقد قابل للإصغاء وأذى مجرد.']],
+z:'يتضمن التعليق معلومة كاذبة عنك قد تؤثر في سمعتك أمام زملائك.',
+o2:[['أرد ردًا هادئًا موثقًا يصحح المعلومة بالدليل، وأبلغ المنصة إن استمر التشويه.',2,'المرساة: الأذى الذي يمس الحق يُدفع بالحزم والأنظمة، والصدق يقتضي تصحيح الكذب بالدليل.'],['أستمر في التجاهل فالصبر أفضل.',1,'الصبر لا يعني المهانة. إذا مسّ الأذى حقك فالتوضيح والإبلاغ حق مشروع.'],['أنشر ردًا غاضبًا أفضحه فيه باسمه.',0,'الفضيحة لا تصحح الكذب وقد تجعلك في موضع المخطئ.']]},
+{c:'الجامعة',p:'متحمس ومندفع',r:['S','K','R'],s:'اكتشفتَ أن زميلك في مشروع التخرج يعدّل نتائج الاستبيان لتبدو أفضل، وهو متحمس ومندفع.',
+o:[['أسكت لأن المشروع مشروعنا جميعًا.',0,'السكوت عن التزوير مشاركة فيه، ولن يحميكما إن انكشف.'],['أكلمه على انفراد: هذا غش يضرنا جميعًا، فلنعد النتائج الحقيقية ونفسر ضعفها في الخاتمة.',2,'صدق ورفق وحزم: وضّحتَ الخطأ وقدمتَ بديلًا مشروعًا يحفظ المشروع.'],['أفضحه أمام زملاء الدفعة.',0,'الفضيحة تهدم الصديق ولا تعالج الغش. النصح الخاص أولى.'],['أبلّغ المشرف فورًا دون أن أكلمه.',1,'الإبلاغ النظامي مشروع عند الغش، لكن الأولى بدء النصح الخاص إن أمكن ثم التصعيد عند الإصرار.']],
+z:'الموعد غدًا وهو يتوسّل إليك أن تغضّ الطرف.',
+o2:[['أقول: أنا معك وأقدّر خوفك، لكني لن أشارك في التزوير. نصحّح الجدول الآن، وإن أصررتَ فسأبلغ المشرف.',2,'المرساة: صبر وحزم، والرفق لا يعني التنازل. حدّدتَ حدّك بوضوح.'],['أوافق لأن الوقت ضيق.',0,'ضيق الوقت لا يبرر الغش، وستتحمل نتيجته معه.'],['أبلغ المشرف الآن دون أي كلام معه.',1,'الحزم سليم لكنك تجاوزتَ مرحلة النصح التي أوصى بها الرفق.']]},
+{c:'التواصل الإلكتروني',p:'عنيد',r:['H','S','R'],s:'ينشر قريب في مجموعة العائلة خبرًا مفزعًا عن مرض منتشر دون مصدر، وهو عنيد إذا خُولف.',
+o:[['أعيد إرسال الخبر لمجموعة أخرى تحسّبًا.',0,'نقل ما لم تتثبت منه مخالف للصدق ولو كانت نيتك حسنة.'],['أكتب له على انفراد: جزاك الله خيرًا على حرصك، هل عندك مصدر؟ أحب أن نتثبت قبل أن نقلق الأهل.',2,'حسن ظن بنيته، وصدق في طلب التثبت، ورفق في الأسلوب الخاص.'],['أكتب في المجموعة: هذا كذب ولا يصدقه إلا جاهل.',0,'الحكم على الشخص وإحراجه علنًا يدفع العنيد إلى التمسك أكثر.'],['أسكت لأنه عنيد ولن يقتنع.',1,'سلمتَ من الجدال لكن الخبر ينتشر. التثبت والتنبيه اللطيف مسؤولية.']],
+z:'القريب أكبر منك سنًا ويحترمه الجميع.',
+o2:[['أرسل له رسالة خاصة بأدب: يا عمي، وفقك الله، أحببتُ أن نتثبت من الخبر قبل أن نقلق الأسرة، فإن وجدتَ المصدر فأنا أول من ينشره.',2,'احترمتَ مقام الكبير وأبقيتَ التثبت. الأدب مع الكبير جزء من الفقه.'],['أتركه حتى لا أخالف الكبير.',1,'احترام الكبير لا يعني السكوت عمّا قد يُقلق الأسرة.'],['أعلّق علنًا لأصحح أمام الجميع.',0,'إحراج الكبير علنًا ينفّره من التصحيح.']]}
+];
+var NEW=[
+{w:'سلطان، زميلك',g:'#2b4a73,#1b2d4a',m:'mid',n0:'سلطان (يتجنب النظر إليك): «سمعت أن التسليم بعد يومين... الجزء حقي ما خلص بعد.»',
+r1:['سلطان: «صرت أنا المشكلة أمام الكل؟ خلاص، سوّوا اللي تبون.»','سلطان (يتنهد): «شكرًا إنك ما أحرجتني. أعطني يوم ونتفق على موعد.»','سلطان: «ما شاء الله، خلص؟ ممتن لك.» (لكنه لا يعدك بشيء في المرة القادمة)','سلطان: «أبلغتَ الدكتور؟! كان ممكن تكلمني أول!»'],
+n1:'سلطان (بصوت منخفض): «الجزء ما زال ناقصًا... وما أدري إذا أقدر أكمله.»',
+r2:['سلطان (ترتاح ملامحه): «الله يجزاك خير. أقدر أسلّمك الجزء الأصغر غدًا.»','سلطان: «ما أبغى أثقل عليك... بس ما أقدر أرفض.» (يبدو مرتاحًا ومحرجًا معًا)','سلطان (يصمت لحظة): «معك حق... الموعد موعد.» (ثم يغادر دون كلمة)']},
+{w:'الدكتور',g:'#4a3a2b,#2b2118',m:'mid',n0:'الدكتور: «لقد صحّحتُ الأوراق بعناية. إن كانت لديك ملاحظة فاعرضها في الوقت المناسب، فلا أحب الجدل.»',
+r1:['الدكتور: «بريدك مرتب ومحدد. سأراجع الأسئلة التي ذكرتها.»','الدكتور (بحزم): «اجلس. هذا ليس مكان الاعتراض. تعال إلى مكتبي.»','الدكتور: «جيد.» (ولا يلتفت إليك، وتبقى الدرجة كما هي)','الدكتور: «إن كان عندك اعتراض فتعال بنفسك، ولا ترسل أحدًا.»'],
+n1:'الدكتور: «راجعتُ ورقتك. أرى وجاهة في بعض ما قلت، فماذا تقول أنت في الجزء الأول؟»',
+r2:['الدكتور (يومئ): «أقدّر صراحتك. سأعدّل الجزء الثاني وأبقي الأول كما هو.»','الدكتور (ينظر في الورقة ثم إليك): «الجزء الأول فيه خطأ واضح ولم تذكره. أتوقع منك أمانة أكثر.»','الدكتور: «كما تشاء.» (وتفقد حقك في الجزء الوجيه)']},
+{w:'أخوك الأكبر',g:'#5a2d2d,#2f1717',m:'bad',n0:'أخوك (بصوت عالٍ): «تبالغ! جهاز وتعطّل! أنا ما كسرته قصدًا!»',
+r1:['أخوك (يصرخ أكثر): «أنت دائمًا تبدأ!» (ويرتفع الصوت في البيت)','أخوك (يخفض صوته قليلًا): «...طيب. بعدين نتكلم.»','أخوك: «عادي، لا تكلمني أصلًا!» (ويغلق الباب خلفه)','أخوك (متفاجئًا ثم يبتسم): «شكرًا!» (وينسى الموضوع تمامًا)'],
+n1:'أخوك (يهمس): «اسمع... أمي تسمعنا من الغرفة. شو نسوي؟»',
+r2:['أخوك (يهمس): «اتفقنا. بعد العشاء نتفاهم، وأصلّح لك الجهاز.»','أخوك (يرفع صوته): «وهذا وقته؟!» ويُسمع سعال أمك من الغرفة','أخوك (مستغربًا): «أنت تعتذر؟ ...طيب، بس لازم نتكلم عن الجهاز بعدين.»']},
+{w:'والدك',g:'#5a4a2d,#2f2717',m:'mid',n0:'أبوك (أمام الضيوف): «هذا ابني، علاماته نازلة، ولا يدري ماذا يريد.»',
+r1:['أبوك (يشتد صوته): «تتكلم أمام الضيوف؟ هذا ما تعلمته؟!»','أبوك (يلتفت للضيوف): «المهم... تفضلوا القهوة.» (ويمرّ الموقف)','أبوك (يتجهّم): «أي أدب هذا؟!» وتسود وجوه الضيوف','أبوك (مرتاحًا): «هذا هو الشاطر!» (دون أن يلاحظ ما بداخلك)'],
+n1:'أبوك (بعد خروج الضيوف): «ها... وش عندك؟ شكلك زعلان.»',
+r2:['أبوك (يخفف نبرته): «والله ما قصدت أحرجك... تعال نشوف علاماتك سوا.»','أبوك: «طيب، نام.» (ويبقى الأمر معلقًا بينكما)','أبوك (يغضب): «ظلم؟ أنا أبوك وأعرف مصلحتك!»']},
+{w:'المدير',g:'#2d4a4a,#172f2f',m:'mid',n0:'المدير (في الاجتماع): «فكرتي كانت أن نغيّر آلية التسليم... والنتائج ممتازة.»',
+r1:['المدير (بحدّة): «لا نقاطع الاجتماع. نتكلم بعده.» والكل ينظر إليك','المدير (بعد تفكير): «آه، صحيح... كان لك دور. اكتبه لي في ملخص نضيفه للتقرير.»','المدير: «كان عندك مشكلة ولم تقلها لي؟» وتتوتر العلاقة','المدير: «ممتاز، شكرًا للجميع.» (وتمرّ الفرصة)'],
+n1:'المدير: «الاجتماع القادم سيحضره المسؤول الأعلى. جهّزوا العرض.»',
+r2:['المدير (ينظر في الملخص): «ملخص واضح. أنت من سيعرض هذا الجزء.»','المدير: «جيد، أنا أعرض.» (والمسؤول لا يعرف صاحب الفكرة)','المدير (محمرّ الوجه): «ما هذا الكلام أمام المسؤول؟!»']},
+{w:'زميلك في العمل',g:'#3a3a5a,#1e1e30',m:'mid',n0:'زميلك (يتلفت حوله): «لو سألك المدير... قل إنني كنت معك أمس. بس هالمرة.»',
+r1:['زميلك (مرتاحًا): «يا خوي كفو!» (لكنه يحمّلك كذبة لا تخصك)','زميلك (يتنهد): «معك حق... خايف بس من المدير.»','زميلك (يتغيّر وجهه): «وأنا اللي حسبتك صديقي!»','زميلك (يتصل ويرسل رسائل): «ليش ما ترد؟»'],
+n1:'زميلك (بصوت مكسور): «إن ما أثبت حضوري يخصمون من راتبي... وإيجار البيت علي.»',
+r2:['زميلك (بعد صمت): «تعال نروح له. أحسن من الكذب.»','زميلك: «الله يعطيك العافية!» (لكن الأمر ينكشف لاحقًا ويقع عليكما معًا)','زميلك: «أفهم... ما أقدر ألومك.» (ويمضي وحيدًا)']},
+{w:'صديقك',g:'#2d3a5a,#171e30',m:'mid',n0:'صديقك (رسالة): «ما توقعتها منك.»',
+r1:['صديقك: «آسف... كنت متضايق من شغلة ثانية، مو منك.»','صديقك (يكتشف): «سألتَ عني الشباب؟! ليش ما سألتني أنا؟»','صديقك: «لا؟ خلاص. انتهينا.» (ويخرج من المحادثة)','صديقك: «...» (تمر ساعات بلا رد، والشك يكبر)'],
+n1:'صديقك (رسالة بعد ساعة): «أنا في أسبوع الامتحانات... أعصابي تعبانة.»',
+r2:['صديقك: «الله يسعدك، هذا اللي كنت أحتاجه. نتكلم بعد الامتحانات.»','صديقك: «لا أستطيع الآن! ليش تضغط؟»','صديقك: «شكرًا على تفهمك...» (لكن المسافة تبقى)']},
+{w:'معلّق مجهول',g:'#4a2d4a,#2a172a',m:'bad',n0:'المعلّق: «يا لها من فكرة عبقرية! من أين تأتي بهذا الذكاء؟»',
+r1:['المعلّق: «ههه استفززته!» وتتجمع التعليقات حولكما','المعلّق (بعد دقائق): «لا ردّ؟ طيب.» ويملّ ويخرج من النقاش','المعلّق (يلتقط صورة الرسالة): «انظروا ماذا أرسل لي!»','المعلّق: (لا يصل إليك، لكن الآخرين يرون تعليقه)'],
+n1:'المعلّق (تعليق جديد): «وبالمناسبة، سمعت أنك رسبت العام الماضي!»',
+r2:['المعلّق (يحذف تعليقه بعد تدخل الآخرين): «...»','المعلّق: «سكوتك اعتراف!» وتنتشر المعلومة','المعلّق: «ها هو يكشف وجهه!» وتتجه الأنظار للشجار بدل الحقيقة']},
+{w:'زميلك في المشروع',g:'#2d5a3a,#173020',m:'mid',n0:'زميلك (متحمسًا): «شفت النتائج؟ عدّلت الأرقام شوي، صارت الدكتورة بتعجب!»',
+r1:['زميلك (يبتسم): «عفارم، وجودك مريّحني.» (وتتورطان معًا)','زميلك (يتراجع قليلًا): «بس إذا ظهرت ضعيفة؟ ...طيب، خلنا نفكر.»','زميلك (يتغير وجهه): «فضحتني قدام الدفعة؟!»','زميلك (يفاجأ): «أبلغتَ المشرف بدون ما تكلمني؟!»'],
+n1:'زميلك (يتوسل): «الموعد غدًا، أرجوك ما تقول لأحد.»',
+r2:['زميلك (بعد تردد): «معك حق... خلنا نصحح.»','زميلك: «ممتاز!» (لكن المشروع يُبنى على رمل)','زميلك (بغضب): «حتى هذا ما تعطيني فيه فرصة؟»']},
+{w:'قريبك الأكبر',g:'#5a3a2d,#30201a',m:'mid',n0:'قريبك (في المجموعة): «عاجل! مرض خطير ينتشر في المنطقة، انشروا للجميع!»',
+r1:['قريبك: «جزاك الله خير!» (والخبر ينتشر)','قريبك: «سمعته من واحد... خلني أسأله.»','قريبك (غاضبًا): «أنا جاهل؟! أنا أكبر منك!»','قريبك: (لا أحد يعارضه، والخبر يتضاعف)'],
+n1:'قريبك (أكبر منك سنًا): «أنا أعرف أكثر منكم، لا تعلّموني.»',
+r2:['قريبك (يخفف): «ما قصدت... خلني أتأكد.»','قريبك: «أحسن.» (ويستمر في النشر)','قريبك (محرجًا): «تحرجني قدام العائلة؟!»']}
+];
+
+var app=document.getElementById('app'),st;
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function moodOf(t){return t>=65?'good':t>=40?'mid':'bad'}
+function scene(){var d=D[st.i],n=NEW[st.i];st.ph='c1';st.trust=50;st.mood=n.m;st.log=[{k:'s',t:d.s},{k:'n',t:n.n0}];st.fresh=st.log.length;draw(true)}
+function choose(round,i){var d=D[st.i],n=NEW[st.i],list=round===1?d.o:d.o2,rx=round===1?n.r1:n.r2,o=list[i];
+st.snap=JSON.stringify({sc:st.sc,tot:st.tot,trust:st.trust,mood:st.mood,log:st.log});
+d.r.forEach(function(k){st.sc[k][0]+=o[1];st.sc[k][1]+=2});st.tot[0]+=o[1];st.tot[1]+=2;
+st.trust=Math.max(0,Math.min(100,st.trust+(o[1]===2?22:o[1]===1?4:-22)));st.mood=o[1]===2?'good':o[1]===1?'mid':'bad';
+var b=st.log.length;st.log.push({k:'p',t:o[0]},{k:'n',t:rx[i]},{k:'f',t:o[2],q:o[1]});st.fresh=st.log.length-b;st.ph=round===1?'f1':'f2';draw()}
+function undo(){var s=JSON.parse(st.snap);st.sc=s.sc;st.tot=s.tot;st.trust=s.trust;st.mood=s.mood;st.log=s.log;st.ph=st.ph==='f1'?'c1':'c2';st.retry++;st.fresh=0;draw()}
+function twist(){var d=D[st.i],n=NEW[st.i];var b=st.log.length;st.log.push({k:'z',t:d.z},{k:'n',t:n.n1});st.fresh=2;st.ph='c2';draw()}
+function next(){st.ts+=st.trust;if(st.i===D.length-1)return end();st.i++;scene()}
+function end(){var pct=function(a){return a[1]?Math.round(a[0]/a[1]*100):0};var ks=Object.keys(N).filter(function(k){return st.sc[k][1]>0}).sort(function(a,b){return pct(st.sc[b])-pct(st.sc[a])});
+var best=ks[0],worst=ks[ks.length-1],p=pct(st.tot),avgT=Math.round(st.ts/D.length);
+var h='<div class="hero"><h2>سبيكتك</h2></div><div class="ingot"><span>نقاء '+p+'%</span></div><p style="text-align:center;color:var(--mut)">'+(p>=80?'سبيكة صافية: تقرأ الطبع والظرف قبل أن ترد.':p>=55?'سبيكة جيدة تحتاج إلى مزيد من الصقل.':'خامة واعدة؛ أعد اللعب وجرّب ردودًا أخرى.')+'</p>';
+h+='<div class="card">'+ks.map(function(k){return '<div class="meter"><div><span>'+N[k]+'</span><b>'+pct(st.sc[k])+'%</b></div><div class="tr"><i style="width:'+pct(st.sc[k])+'%"></i></div></div>'}).join('')+'<div class="meter"><div><span>متوسط الثقة والتقدير مع من حولك</span><b>'+avgT+'%</b></div><div class="tr"><i style="width:'+avgT+'%"></i></div></div></div>';
+h+='<div class="card"><h3>أقوى ضابط عندك</h3><p>'+N[best]+'</p><h3 style="margin-top:10px">يحتاج صقلًا</h3><p>'+N[worst]+'</p><p style="color:var(--mut);font-size:1rem;margin-top:6px">'+TIP[worst]+'</p>'+(st.retry?'<p style="color:var(--mut);font-size:.95rem;margin-top:8px">جرّبتَ ردًّا آخر '+st.retry+' مرة، وهذا من التعلّم بالممارسة.</p>':'')+'</div>';
+h+='<div class="card"><h3>قاعدة العمل</h3><ul class="q"><li>المعدن: ابحث عن القوة الكامنة.</li><li>الفقه: صحّح السلوك بالعلم والرفق والعدل.</li><li>الظرف: اضبط التوقيت والنبرة وقنوات التواصل.</li><li>القرار الحاسم: ما يرفع المصلحة ويقلل المفسدة ويراعي طبائع الأفراد.</li></ul></div>';
+h+='<div class="card"><h3>قرارك الحاسم</h3><p style="font-size:1rem;color:var(--mut);margin-bottom:8px">اكتب في جملة واحدة: ما الذي ستفعله بشكل مختلف في موقف حقيقي هذا الأسبوع؟</p><textarea id="dec" placeholder="سأ..."></textarea></div>';
+h+='<div class="card"><h3>أسئلة للتأمل</h3><ul class="q"><li>في أي مشهد تغيّر ردّك بعد بطاقة الظرف، ولماذا؟</li><li>أي ردّ من الشخصيات فاجأك؟</li><li>أي ضابط تتمنى أن تتقنه أكثر؟</li></ul></div><div class="act"><button class="btn" id="again">العب مرة أخرى</button></div>';
+app.innerHTML=h;window.scrollTo(0,0);document.getElementById('again').onclick=intro_start}
+function intro_start(){st={i:0,sc:{S:[0,0],H:[0,0],K:[0,0],R:[0,0]},tot:[0,0],ts:0,retry:0};scene()}
+function intro(){
+ 
+ app.innerHTML='<div class="cinema-intro">'+
+ '<section class="title-scene">'+stage(3,'h','h',true,true)+'<div class="shade"></div>'+
+ '<div class="title-top"><div class="title-brand"><span class="title-mark">م</span><span><b>مَعْدِن</b><small>لعبة فن التعامل</small></span></div><span class="mode-pill">تجربة قصصية تفاعلية</span></div>'+
+ '<div class="title-copy"><div class="eyebrow"><span></span> رحلة في المواقف والقرارات</div><h1>مَعْدِن</h1><p>مشاهد حوارية من الحياة. تتكلم مع الشخصية أمامك وتختار ردّك، فيرد عليك وتتغير ملامحه، ثم يتغير الظرف فتعيد التفكير.</p><button class="btn" id="go">ابدأ اللعب <span class="btn-arrow">←</span></button></div>'+
+ '<div class="title-foot"><span>10 مواقف واقعية</span><i></i><span>اختيارات متعددة</span><i></i><span>نتائج تتغير مع قرارك</span></div></section>'+
+ '<div class="formula">التعامل = سجيّة (أصل، معدن) + فقه وتعليم وتربية + ظرف (سياق)</div>'+
+ '<div class="grid4"><div class="mini"><b>الصدق</b>صدق الحديث والوعد والمودة</div><div class="mini"><b>حسن الظن مع الحذر</b>لا تهمة ولا تجسس</div><div class="mini"><b>ضبط النفس</b>الدرع والمرساة</div><div class="mini"><b>الرفق</b>لين مع حزم</div></div>'+
+ '<p class="tag">نموذج أولي لمشروع «فن التعامل». المواقف مبنية على طباع حالية قد تتغير، وليست تصنيفًا لأشخاص حقيقيين.</p></div>';
+ document.getElementById('go').onclick=function(){st={i:0,sc:{S:[0,0],H:[0,0],K:[0,0],R:[0,0]},tot:[0,0],ts:0,retry:0};scene()};
+}
+function draw(top){
+ var d=D[st.i],n=NEW[st.i],g=n.g.split(',');
+ var isOutcome=st.ph==='f1'||st.ph==='f2';
+ var isReveal=st.ph==='c2'||st.ph==='f2';
+ var moodClass=st.mood==='good'?'mood-good':st.mood==='bad'?'mood-bad':'mood-mid';
+ var moodLabel=st.mood==='good'?'استجابة إيجابية':st.mood==='bad'?'توتر في الموقف':'الموقف متوازن';
+ var cur=emo(st.i,st.log.filter(function(e){return e.k==='n'}).pop().t),lq=st.log[st.log.length-1].q,pm=lq===undefined?'t':['w','t','h'][lq];
+ var h='<div class="game-head">'+
+ '<div class="brand"><div class="brand-mark">م</div><div class="brand-copy"><b>مَعْدِن</b><small>فن التعامل</small></div></div>'+
+ '<div class="progress-wrap"><div class="progress-meta"><span>رحلتك عبر المواقف</span><b>المشهد '+(st.i+1)+' / '+D.length+'</b></div><div class="progress-track"><i style="width:'+((st.i+1)/D.length*100)+'%"></i></div></div>'+
+ '<div class="counter">المشهد<strong>'+String(st.i+1).padStart(2,'0')+' / 10</strong></div></div>';
+ h+='<div class="stage '+moodClass+(isOutcome?' has-result q'+(st.log[st.log.length-1].q===undefined?1:st.log[st.log.length-1].q):'')+(isReveal?' reveal':'')+'" >'+stage(st.i,cur,pm,isReveal)+
+ '<div class="stage-topline"><span class="stage-kicker">'+esc(d.c)+'</span><span class="scene-index">'+(isReveal?'بطاقة الظرف':'المشهد الجاري')+'</span></div>'+
+ '<div class="stage-bottom"><div class="person-tag"><small>الشخص أمامك</small><b>'+esc(n.w)+'</b><small>الطبع الحالي: '+esc(d.p)+'</small></div><div class="person-tag mine"><small>دورك الآن</small><b>اختر تصرّفك</b><small>'+moodLabel+'</small></div></div>'+
+ '<div class="reaction-stamp">'+(isOutcome?'أثر اختيارك':'اقرأ الموقف جيدًا')+'</div></div>';
+ h+='<section class="story-panel"><div class="panel-head"><h3>'+(isReveal?'تغيّر الظرف':'المشهد والحوار')+'</h3><span>'+(isOutcome?'ردّة الفعل تظهر بعد قرارك':'اقرأ كلام الشخصية ثم اختر ردّك')+'</span></div><div class="log">';
+ var L=st.log.length,f0=L-st.fresh;
+ st.log.forEach(function(e,ix){
+   var nw=ix>=f0&&st.fresh>0,dl=nw?' style="animation-delay:'+((ix-f0)*.18)+'s"':'',c=nw?' new':'';
+   if(e.k==='s')h+='<div class="nar'+c+'"'+dl+'><b>المشهد:</b> '+esc(e.t)+'</div>';
+   else if(e.k==='z')h+='<div class="nar zc'+c+'"'+dl+'><b>بطاقة الظرف:</b> '+esc(e.t)+'</div>';
+   else if(e.k==='n')h+='<div class="dialogue-row npc'+c+'"'+dl+'><div class="portrait">'+face(CAST[st.i],emo(st.i,e.t))+'</div><div class="bub npc">'+esc(e.t)+'</div></div>';
+   else if(e.k==='p')h+='<div class="dialogue-row player'+c+'"'+dl+'><div class="bub me">'+esc(e.t)+'</div><div class="portrait">'+face(ME,['w','t','h'][st.log[ix+2].q])+'</div></div>';
+   else h+='<div class="fb q'+e.q+c+'"'+dl+'><strong>'+['تصرف يضر','مقبول لكنه ناقص','تصرف موفّق'][e.q]+'</strong>'+esc(e.t)+'</div>';
+ });
+ h+='</div>';
+ var late=st.fresh>0?' late':'';
+ if(st.ph==='c1'||st.ph==='c2'){
+   var list=st.ph==='c1'?d.o:d.o2;
+   h+='<div class="choice-panel'+late+'"><div class="ask">ماذا تقول أو تفعل؟<small>اختر القرار الذي تراه مناسبًا</small></div><div class="opts">';
+   shuf(list.map(function(o,i){return i})).forEach(function(i){
+     h+='<button class="opt" data-i="'+i+'" data-num="'+String(i+1).padStart(2,'0')+'">'+esc(list[i][0])+'</button>';
+   });
+   h+='</div></div>';
+ }else{
+   h+='<div class="decision-banner'+late+'"><span class="spark"></span><span>'+(st.ph==='f1'?'انتهى ردّك الأول. الآن سيظهر الظرف الذي يغيّر سياق الموقف.':'شاهدت أثر القرار بعد تغيّر الظروف. تقدر تراجع اختيارك أو تكمل.')+'</span></div>';
+   h+='<div class="act'+late+'">'+(st.ph==='f1'?'<button class="btn" id="tw">اكشف بطاقة الظرف <span class="btn-arrow">←</span></button>':'<button class="btn" id="nx">'+(st.i===D.length-1?'اعرض السبيكة':'المشهد التالي')+' <span class="btn-arrow">←</span></button>')+'<button class="btn ghost" id="un">جرّب ردًّا آخر</button></div>';
+ }
+ h+='</section><div id="endm"></div>';
+ app.innerHTML=h;
+ app.querySelectorAll('button.opt').forEach(function(b){b.onclick=function(){choose(st.ph==='c1'?1:2,+b.dataset.i)}});
+ var t=document.getElementById('tw');if(t)t.onclick=twist;
+ var x=document.getElementById('nx');if(x)x.onclick=next;
+ var u=document.getElementById('un');if(u)u.onclick=undo;
+ setTimeout(function(){var e=document.getElementById('endm');if(!e)return;if(top)window.scrollTo(0,0);else e.scrollIntoView({behavior:'smooth',block:'end'})},st.fresh?60:0);
+}
+var EMO=['eahhushes','fnanfthfn','aaeahwhau','fanahwsna','katuhnhka','whwawsths','seaaswhas','kknkkkekk','xhtauwtxa','uhtakfeke'];
+function emo(i,t){var n=NEW[i],j=[n.n0].concat(n.r1,[n.n1],n.r2).indexOf(t);return j<0?'n':EMO[i][j]}
+var CAST=[['#ece6dc','h','s'],['#e3d3b4','g','w','#5a3326'],['#8797a3','h','f'],['#f6f0e6','g','m'],['#f1e9dc','r','s','#46263c'],['#c3cbb8','g','n'],['#a5b8cf','h','s'],['#4a3860','a','n'],['#ead9c0','r','n'],['#d6bf9d','g','w']],ME=['#3f7f7c','g','s'];
+var BR={n:[-10,-10,2],h:[-12,-13,4],x:[-15,-17,5],a:[-18,-7,0],f:[-13,-8,0],s:[-7,-16,0],w:[-9,-17,-2],u:[-18,-20,6],e:[-9,-14,1],k:[-9,-9,3],t:[-16,-15,2]};
+var MO={n:'M-7 17q7 4 14 0',h:'M-10 14q10 15 20 0z',x:'M-12 13q12 20 24 0z',a:'M-10 23q10-18 20 0q-10-4-20 0z',f:'M-8 19q8-3 16 0',s:'M-8 21q8-9 16 0',w:'M-9 19q4-5 9 0t9 0',u:'M0 12c-8 0-8 14 0 14s8-14 0-14z',e:'M-7 19q7-4 13-2',k:'M-8 18q9 4 18-5',t:'M0 19h10'};
+var TILT={a:-6,s:11,e:8,t:7,h:-3,x:-5,k:-7,w:4};
+var ARM={a:'M24 58L54 66L56 22',h:'M24 58L38 98L4 78',x:'M24 58L56 60L58 26',u:'M24 58L58 72L52 34',w:'M24 58L36 102L3 94',e:'M24 58L46 70L30 26',t:'M24 58L34 98L9 46',s:'M24 58L36 92L28 116',f:'M24 58L42 98L14 96',n:'M24 58L42 96L62 76',k:'M24 58L42 96L62 72'};
+function P(d,f,x){return '<path d="'+d+'" fill="'+f+'" '+(x||'')+'/>'}
+function L(d,c,w,x){return P(d,'none','stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" '+(x||''))}
+function O(x,y,r,f,e){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" '+(e||'')+'/>'}
+function R(x,y,w,h,f,e){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'" '+(e||'')+'/>'}
+function head(c,m){var b=BR[m],hw=c[1],bd=c[2],anon=hw==='a',sk=anon?'#9b86b5':'#e2a67a',hc=bd==='w'?'#efe9e2':'#3b2320',o='';
+ if(hw==='g'||hw==='r')o+=P('M-30-8Q-34-46 0-46T30-8L44 52Q28 60 22 40L20-4H-20L-22 40Q-28 60-44 52Z',hw==='r'?'url(#sh)':'#fbf6ee');
+ if(anon)o+=P('M-40 46Q-46-52 0-52T40 46Z','#2c1d40');
+ o+=P('M-25-12Q-27 34 0 36T25-12Q22-34 0-34T-25-12Z',sk)+P('M6-33Q30-28 25-6Q24 30 2 36Q19 20 16-8Z','#a8503e','opacity=".2"');
+ if(bd==='f'||bd==='w'||bd==='s'){var q=bd==='s'?40:54;o+=P('M-25 2Q-24 '+q+' 0 '+q+'T25 2Q18 20 12 11Q0 4-12 11Q-18 20-25 2Z',hc)+'<ellipse cy="19" rx="13" ry="9" fill="'+sk+'"/>'}
+ if(bd!=='n')o+=P('M-15 13Q-7 3 0 9Q7 3 15 13Q7 9 0 12Q-7 9-15 13Z',hc);
+ var d=MO[m],open=/z$/.test(d);o+=open?P(d,'#5b1f24'):L(d,'#5b1f24',3);
+ if(m==='h'||m==='x')o+=P('M-7 15h14l-2 4h-10z','#fff');
+ o+=L('M0-5L6 8L0 9','#a8604a',2.5);
+ var l=b[0],r=b[1],l2=l,r2=r;if(m==='k'||m==='t'){l2=m==='k'?-18:-9;r2=m==='k'?-13:-9}
+ o+=L('M-19 '+l+'Q-12 '+((l+r)/2-b[2])+' -5 '+r+'M19 '+l2+'Q12 '+((l2+r2)/2-b[2])+' 5 '+r2,anon?'#1c1030':bd==='w'?'#8a7468':'#2e1a18',4.5);
+ if('aehx'.indexOf(m)>=0)o+='<g fill="#e0465c" opacity="'+(m==='a'||m==='e'?.55:.28)+'">'+O(-18,6,5.5,'')+O(18,6,5.5,'')+'</g>';
+ o=o.replace(/fill="" /g,'');
+ if(hw==='h')o+=P('M-27-4Q-33-45 3-43T27-4Q22-24 8-26Q-10-17-22-23Z','#35201d');
+ if(hw==='g'||hw==='r')o+=L('M-27-29Q0-41 27-29M-28-22Q0-34 28-22','#2a1a22',5);
+ var k={a:L('M33-40q7 6 0 13M47-40q-7 6 0 13M33-40q7 6 14 0M33-27q7-6 14 0','#e02f3d',3.5),w:P('M34-24q10 14 0 17q-10-3 0-17z','#9bdcf5'),u:L('M30-40l9-12M39-29l14-6M21-47l3-13','#fff0b8',4),s:L('M29-48v13M37-45v19M45-40v12','#5b4a8a',3),h:P('M40-42l3 9l9 3l-9 3l-3 9l-3-9l-9-3l9-3z','#ffe08a'),t:O(32,-32,3,'#fff6dd')+O(41,-41,4,'#fff6dd')+O(53,-49,6,'#fff6dd')};k.x=k.h;k.e=k.w;
+ return o+(k[m]?'<g class="mk">'+k[m]+'</g>':'')}
+function face(c,m){return '<svg class="av" viewBox="-46 -58 100 100" aria-hidden="true">'+head(c,m)+'</svg>'}
+function arm(d,c){var p=d.match(/\d+/g).slice(-2);return L(d,c,20)+L(d,'#4a1c3a',20,'opacity=".12"')+O(p[0],p[1],9.5,'#e2a67a')}
+function figure(c,m,x,y,sc,flip,phone){var r=c[0],two=m==='u'||m==='w'||m==='x';
+ var o=P('M-46 134V72Q-42 40-13 34H13Q42 40 46 72V134Z',r)+P('M13 34Q42 40 46 72V134H20Z','#6b2a4a','opacity=".18"')+R(-9,24,18,16,'#c98d65')+L('M0 39v32','#9a7a62',2);
+ if(c[3])o+=P('M-46 134V72Q-42 42-15 35L-21 134ZM46 134V72Q42 42 15 35L21 134Z',c[3])+L('M-15 36L-21 134M15 36L21 134','#e0ad4f',3);
+ o+='<g transform="scale(-1 1)">'+arm(two?ARM[m]:'M24 58L40 98L14 112',r)+'</g><g transform="rotate('+(TILT[m]||0)+' 0 30)">'+head(c,m)+'</g>'+arm(ARM[m],r);
+ if(phone){var p=ARM[m].match(/\d+/g).slice(-2);o+=R(p[0]-7,p[1]-22,15,27,'#1d1630','rx="3" stroke="#8fe0ff" stroke-width="2"')}
+ return '<g transform="translate('+x+' '+y+') scale('+(flip?-sc:sc)+' '+sc+')"><g class="br">'+o+'</g></g>'}
+function pot(x,y,k){return '<g transform="translate('+x+' '+y+') scale('+k+')">'+P('M-13 0H13L8-8Q19-20 7-32L4-44L0-54L-4-44L-7-32Q-19-20-8-8Z','#e5a93f')+P('M8-24Q22-28 32-48L22-25L11-15Z','#c4832c')+L('M-8-31Q-27-32-15-10','#e5a93f',3.5)+'</g>'}
+function plate(x,y,r){return O(x,y,r,'#a8385a')+O(x,y,r*.82,'none','stroke="#f4dfb4" stroke-width="'+r*.14+'" stroke-dasharray="4 5"')+O(x,y,r*.58,'#3f8f93')+O(x,y,r*.4,'none','stroke="#f2b84b" stroke-width="'+r*.2+'" stroke-dasharray="6 4"')+O(x,y,r*.14,'#f4dfb4')}
+function room(i,rev){var c=i<0?'':D[i].c,o=R(-200,0,1200,400,'url(#wl)')+P('M-200 0H215V292L-200 340Z','#8c3f3c','opacity=".22"'),j,t='';
+ o+=P('M-200 0H1000V62L600 46H215L-200 100Z','#4a2524');for(j=-120;j<980;j+=82)o+=L('M'+j+' -8q30 28 62 58','#7b4330',13);
+ for(j=-200;j<1000;j+=16)t+='v-9h8v9h8';o+=L('M-200 262'+t,'#f8e2c4',3,'opacity=".8"');
+ o+=R(-200,292,1200,108,'#4b2338');
+ if(c==='الجامعة'){o+=R(318,78,166,104,'#fbf3e2','rx="4" stroke="#7b4330" stroke-width="8"')+L('M338 108h90M338 128h120M338 148h70M430 165l18-24l18 12','#3f8f93',4);
+  o+=R(624,92,104,170,'#6a352c');for(j=0;j<24;j++)o+=R(632+(j%8)*11,104+(j/8|0)*52+(j%3)*4,9,40-(j%3)*4,['#3f8f93','#e5a93f','#b03d5c','#f4dfb4'][j%4])}
+ else if(c==='العمل والتدريب'){o+=R(312,76,180,124,'url(#dy)','stroke="#f8e6c8" stroke-width="9"')+P('M316 196v-44h24v-30l10-18l10 18v52h22v-36h28v24h20v-70l6-14l6 14v82h20v-42h22v44Z','#7d3f5c')+plate(668,135,34)}
+ else if(c==='التواصل الإلكتروني'){o+=R(-200,0,1200,400,'#2a1a5e','opacity=".38"')+P('M338 190V118L400 68L462 118V190Z','#231c50','stroke="#f8e6c8" stroke-width="9"')+P('M418 108a24 24 0 1 0 12 40a30 30 0 0 1-12-40Z','#ffe3a0')+O(372,130,2.5,'#fff')+O(385,165,2,'#fff')+O(440,175,2.5,'#fff')+R(185,100,64,34,'#8fe0d8','rx="15" opacity=".8"')+R(590,86,74,36,'#ffc1b0','rx="16" opacity=".8"')+L('M200 117h32M606 104h40','#3a2350',5)}
+ else{o+=P('M356 196V122L400 82L444 122V196Z','#fbeed6')+P('M365 188V126L400 95L435 126V188Z','#8a4434')+pot(398,184,1)+plate(622,118,38)+plate(590,197,25)+plate(656,190,34)+L('M160 185h54','#f8e6c8',7)+R(178,152,18,28,'#3f8f93','rx="8"')+O(187,166,5,'#ffe3a0')}
+ o+=O(690,190,150,'url(#gl)','class="gl"');
+ if(i===3&&!rev)o+=figure(['#cfc3b4','r','s'],'n',380,205,.62)+figure(['#b7a795','g','m'],'n',446,208,.6,true);
+ if(i===2&&rev)o+=R(372,128,58,166,'#ffd98a','stroke="#6a352c" stroke-width="8"')+P('M372 128L409 138V284L372 294Z','#7b4330');
+ if(i===4&&rev)o+=figure(['#e8e0d4','g','w','#1f2440'],'f',400,190,.75);
+ o+=R(-200,284,1200,48,'url(#cu)','rx="14"')+R(-200,332,1200,68,'#3d1b30')+'<ellipse cx="400" cy="345" rx="68" ry="13" fill="#5d6f9a"/>'+pot(392,342,1.15);
+ for(j=0;j<3;j++)o+=P('M'+(418+j*17-(j?0:74))+' 336h13l-3 10h-7z','#fff4df');
+ return o}
+function stage(i,m,pm,rev,hero){var on=D[i].c==='التواصل الإلكتروني';
+ return '<svg class="art" viewBox="'+(hero?'150':'0')+' 0 800 400" preserveAspectRatio="'+(hero?'xMinYMid':'xMidYMid')+' slice" aria-hidden="true">'+room(i,rev)+figure(CAST[i],m,515,188,1.25,true,on)+figure(ME,pm,285,192,1.22,false,on)+'<g style="filter:blur(3px)" fill="#351a45" opacity=".85">'+P('M700 400Q706 288 752 266Q716 226 752 198Q796 176 820 214V400Z','')+P('M20 400V360H46Q22 330 44 310L50 270L64 310Q88 330 66 360H100V400Z','')+'</g></svg>'.replace(/fill="" /g,'')}
+document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d9825a"/><stop offset=".6" stop-color="#f0a86c"/><stop offset="1" stop-color="#c76a55"/></linearGradient><linearGradient id="dy" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7ec0c4"/><stop offset="1" stop-color="#ffd9a0"/></linearGradient><radialGradient id="gl"><stop stop-color="#ffe39a" stop-opacity=".65"/><stop offset="1" stop-color="#ffe39a" stop-opacity="0"/></radialGradient><pattern id="cu" width="22" height="24" patternUnits="userSpaceOnUse"><rect width="22" height="24" fill="#96284f"/><path d="M11 2L19 12L11 22L3 12Z" fill="#c2486a"/><path d="M11 8l3 4l-3 4l-3-4z" fill="#f0a64b"/></pattern><pattern id="sh" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#fbf1e8"/><path d="M0 0h4v4H0zM4 4h4v4H4z" fill="#c4454d"/></pattern></defs></svg>');
+
+intro();
+
+</script>
+
+<style>
+.cinema-intro{padding-top:4px}
+.title-scene{position:relative;min-height:450px;border-radius:24px;overflow:hidden;border:1px solid #9a8056;background-size:cover;background-position:center 47%;box-shadow:0 24px 60px #0007}
+.title-scene:after{content:"";position:absolute;inset:13px;border:1px solid #fff6;border-radius:16px;pointer-events:none}
+.title-top{position:absolute;z-index:1;top:22px;left:26px;right:26px;display:flex;align-items:center;justify-content:space-between}
+.title-brand{display:flex;align-items:center;gap:10px}.title-brand>span:last-child{display:flex;flex-direction:column;line-height:1.25}.title-brand b{color:#f4dcaa;font-size:1.3rem}.title-brand small{color:#d1c7b5;font-size:.78rem}
+.title-mark{width:45px;height:45px;border-radius:13px;background:linear-gradient(140deg,#f3dda5,#ad7e37);color:#302115;display:grid;place-items:center;font-size:1.35rem;font-weight:900;box-shadow:0 7px 20px #0005}
+.mode-pill{border:1px solid #e1c17a88;border-radius:999px;padding:7px 14px;background:#111b2db5;color:#f1dfb9;font-size:.84rem;backdrop-filter:blur(8px)}
+.title-copy{position:relative;z-index:1;max-width:510px;padding:124px 56px 88px 0;text-align:right}
+.eyebrow{display:flex;align-items:center;gap:8px;color:#e2c995;font-size:.9rem;margin-bottom:4px}.eyebrow span{width:8px;height:8px;border-radius:50%;background:#e7c375;box-shadow:0 0 12px #e7c375}
+.title-copy h1{font-size:clamp(3.3rem,8vw,5.5rem);color:#f4dfae;margin:0 0 8px;text-shadow:0 6px 22px #0008;letter-spacing:.02em}
+.title-copy p{color:#f3ead9;font-size:1.1rem;max-width:430px;margin:0 0 19px;text-shadow:0 2px 8px #0008}
+.title-copy .btn{min-width:190px}.btn-arrow{font-size:1.15em;margin-inline-start:9px}
+.title-foot{position:absolute;z-index:1;bottom:22px;right:28px;display:flex;align-items:center;gap:12px;color:#e1d4bc;font-size:.84rem}.title-foot i{width:5px;height:5px;border-radius:50%;background:#d7b36b}
+@media(max-width:650px){.title-scene{min-height:410px}.title-copy{padding:120px 22px 95px 18px}.title-copy p{font-size:1rem}.title-foot{right:14px;left:14px;gap:8px;font-size:.72rem;justify-content:center}.mode-pill{font-size:.72rem;padding:6px 10px}.title-top{left:15px;right:15px;top:15px}}
+</style>
+
+<style>
+body{background:radial-gradient(ellipse at 50% -10%,#8a4350,#44213a 45%,#24122a)}
+.story-panel,.choice-panel{background:#3a1d33ee;border-color:#a8644f}
+.card,.mini,.formula,.opt,.counter{background:#4a2740;border-color:#9a5a55}
+.opt:hover:not(:disabled){border-color:#ffc56b;background:#5a2f46}
+.btn{background:linear-gradient(135deg,#ffd27a,#e8913f);border-color:#ffe2ac}
+.btn.ghost{background:#4a2740;color:#ffe0a8;border-color:#e8a15a}
+.opt.sel.q2{background:#1f4a44}.opt.sel.q1{background:#5a4020}.opt.sel.q0{background:#6a2430}
+.stage{border:6px solid #f6dfbd;border-radius:18px;background:#d9825a}
+.stage:before{z-index:1;opacity:.22;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")!important}
+.art{position:absolute;inset:0;width:100%;height:100%}
+.title-scene{border:6px solid #f6dfbd}.title-scene .shade{position:absolute;inset:0;background:linear-gradient(270deg,#2c1230ee,#2c1230b0 42%,#2c123000 70%),linear-gradient(0deg,#2c1230cc,#0000 45%)}
+@media(max-width:650px){.title-scene .shade{background:#2c1230b8}}
+.person-tag{background:#3a1d33e6}.stage-kicker,.scene-index{background:#3a1d33d0}
+.dialogue-row .portrait{flex:0 0 58px}.av{width:58px;height:58px;border-radius:50%;background:#e8955f;border:2px solid #f6dfbd;filter:none}
+.br{animation:br 3.6s ease-in-out infinite}@keyframes br{50%{transform:translateY(-2.5px)}}
+.mk{animation:mk .6s .2s both;transform-box:fill-box;transform-origin:center}@keyframes mk{from{opacity:0;transform:scale(.2)}}
+.gl{animation:gl 4s ease-in-out infinite}@keyframes gl{50%{opacity:.6}}
+@media(prefers-reduced-motion:reduce){.br,.mk,.gl{animation:none}}
+</style>
+</body>
+</html>
